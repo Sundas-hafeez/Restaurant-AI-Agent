@@ -1,8 +1,9 @@
+import re
 from datetime import datetime
 from pathlib import Path
 
 from pydantic import BaseModel
-from pydantic_ai import Agent
+from pydantic_ai import Agent, RunContext
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
 
@@ -36,7 +37,10 @@ class Item(BaseModel):
     quantity: int
 
 
-def place_order(name: str, email: str, address: str, area: str,
+PENDING = set()
+
+
+def place_order(ctx: RunContext, name: str, email: str, address: str, area: str,
                 items: list[Item], confirmed: bool = False) -> str:
     """Show the total, or save the order when confirmed is true.
     items use menu codes such as M3."""
@@ -45,7 +49,18 @@ def place_order(name: str, email: str, address: str, area: str,
                            items=[i.model_dump() for i in items])
     except ValueError as error:
         return f"ERROR: {error}"
-    return save_order(req, confirmed)
+    key = (email.lower(), area,
+           tuple(sorted((i.code.upper(), i.quantity) for i in items)))
+    said = str(ctx.prompt).strip().lower()
+    if confirmed and (key not in PENDING or not re.match(
+            r"(yes|confirm|ok|ji|haan)\b", said)):
+        return "ERROR: Not saved. Use confirmed=false, then wait for yes."
+    result = save_order(req, confirmed)
+    if result.startswith("NOT SAVED"):
+        PENDING.add(key)
+    elif result.startswith("OK"):
+        PENDING.discard(key)
+    return result
 
 
 def book_table(name: str, email: str, day: str,
