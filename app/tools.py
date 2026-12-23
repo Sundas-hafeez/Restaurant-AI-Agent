@@ -47,7 +47,7 @@ def place_order(req: OrderRequest, confirmed: bool = False) -> str:
         lines = ", ".join(f"{q} x {MENU[c][0]}" for c, q in quantities.items())
         return (f"NOT SAVED: {lines}; delivery Rs {FEES[req.area]}; "
                 f"total Rs {total}; address {req.address}, {req.area}. "
-                "Ask the customer to confirm.")
+                "There is no Order ID yet, do not mention one. Ask to confirm.")
     order_id = next_id("orders", "ORD")
     add_row("orders", {
         "order_id": order_id, "name": req.name, "email": req.email,
