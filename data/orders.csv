@@ -1,0 +1,2 @@
+order_id,name,email,address,items,quantity,total,status,created_at
+ORD-0001,Ali,ali@example.com,"House 12, Phase 2, DHA",M3,2,1250,confirmed,2026-12-23T18:41:40.605593+05:00
