@@ -2,7 +2,6 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-from pydantic import BaseModel
 from pydantic_ai import Agent, RunContext
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
@@ -32,25 +31,25 @@ RULES = """You are the chat assistant of Saffron Courtyard restaurant.
 """
 
 
-class Item(BaseModel):
-    code: str
-    quantity: int
-
-
 PENDING = set()
 
 
 def place_order(ctx: RunContext, name: str, email: str, address: str, area: str,
-                items: list[Item], confirmed: bool = False) -> str:
+                items: str, confirmed: bool = False) -> str:
     """Show the total, or save the order when confirmed is true.
-    items use menu codes such as M3."""
+    items is text like "M3:2, K3:1" (code:quantity)."""
+    try:
+        parsed = [{"code": c.strip().upper(), "quantity": int(q)}
+                  for c, q in (x.split(":") for x in items.split(","))]
+    except ValueError:
+        return "ERROR: items must look like M3:2, K3:1"
     try:
         req = OrderRequest(name=name, email=email, address=address, area=area,
-                           items=[i.model_dump() for i in items])
+                           items=parsed)
     except ValueError as error:
         return f"ERROR: {error}"
     key = (email.lower(), area,
-           tuple(sorted((i.code.upper(), i.quantity) for i in items)))
+           tuple(sorted((i["code"], i["quantity"]) for i in parsed)))
     said = str(ctx.prompt).strip().lower()
     if confirmed and (key not in PENDING or not re.match(
             r"(yes|confirm|ok|ji|haan)\b", said)):
