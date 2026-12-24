@@ -91,7 +91,8 @@ model = OpenAIChatModel(
     ),
 )
 
-agent = Agent(model, tools=[place_order, book_table, record_complaint])
+agent = Agent(model, tools=[place_order, book_table, record_complaint],
+              model_settings={"temperature": 0})
 
 
 @agent.instructions
