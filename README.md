@@ -81,6 +81,7 @@ Restaurant-AI-Agent/
 │   ├── architecture.md
 │   └── test_cases.md
 ├── screenshots/
+├── demo.mp4              # demo video
 ├── streamlit_app.py      # chat interface (entry point)
 ├── .env.example
 ├── .gitignore
@@ -139,10 +140,13 @@ Get a free API key from https://console.groq.com. These steps also work in GitHu
 ## 10. Design decisions
 - **Rules live in Python, not only in the prompt**, so the model cannot skip them.
 - **The knowledge base goes into the instructions** because it is small, so no vector database is needed.
+- **An order is saved only after a preview and a yes**, checked in code.
+- **Failed tool calls are retried** up to 3 times.
 - **Totals are calculated by code**, not by the model.
 
 ## 11. Limitations and future work
 - CSV files are not safe for many users at the same time; a database such as SQLite would fix this.
+- A complaint only needs a valid Order ID, and IDs are sequential.
 - Future: cancel or modify bookings, order status, email confirmation, Roman Urdu support.
 
 ## 12. Glossary
@@ -194,6 +198,8 @@ This example shows the intended behaviour.
 | Two bookings may overlap on one table | Check the 90-minute window in Python before saving |
 | Cloud servers may use a different time zone | Use `Asia/Karachi` for all date and time checks |
 | Users may ask for other customers' data | Give the agent no tool that reads out customer records |
+| The model sometimes sent badly formed tool calls | Simple text inputs, Python validation and automatic retry |
+| The model showed an Order ID before confirmation | The order tool saves only after a yes |
 
 ## 16. Author
 **Sundas**, Karachi, Pakistan. Generative AI course student.  
