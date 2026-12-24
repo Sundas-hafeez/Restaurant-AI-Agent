@@ -127,7 +127,7 @@ Get a free API key from https://console.groq.com. These steps also work in GitHu
 | # | Test | Expected result | Status |
 |---|---|---|---|
 | 1 | Ask the price of chicken biryani | Rs 550 | Pass |
-| 2 | Order 2 chicken biryani to DHA | Total Rs 1,250, asks to confirm | Pending |
+| 2 | Order 2 chicken biryani to DHA | Total Rs 1,250, asks to confirm | Pass |
 | 3 | Order below Rs 800 | Refused, minimum explained | Pass |
 | 4 | Delivery to an area not listed | Refused | Pass |
 | 5 | Book the 10-seat table twice for the same time | Second booking refused, other time suggested | Pass |
@@ -165,7 +165,27 @@ This example shows the intended behaviour.
 > **Agent:** Order placed. Your Order ID is **ORD-0001**.
 
 ## 14. Screenshots and demo
-Screenshots and a 2 to 3 minute demo video will be added after testing.
+**Demo video:** [watch here](demo.mp4)
+
+**Menu question**
+
+![Menu question](screenshots/price.png)
+
+**Order with confirmation**
+
+![Order with confirmation](screenshots/order.png)
+
+**Table booking**
+
+![Table booking](screenshots/booking.png)
+
+**Double booking**
+
+![Double booking](screenshots/double_booking.png)
+
+**Complaint**
+
+![Complaint](screenshots/complaint.png)
 
 ## 15. Key challenges
 | Challenge | Approach |
