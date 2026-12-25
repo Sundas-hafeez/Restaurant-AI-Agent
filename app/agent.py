@@ -9,6 +9,7 @@ from pydantic_ai.providers.openai import OpenAIProvider
 from app import config
 from app.models import ComplaintRequest, OrderRequest, ReservationRequest
 from app.tools import TZ
+from app.tools import order_status
 from app.tools import book_table as save_booking
 from app.tools import place_order as save_order
 from app.tools import record_complaint as save_complaint
@@ -21,6 +22,8 @@ RULES = """You are the chat assistant of Saffron Courtyard restaurant.
 - Politely refuse off-topic requests.
 - Never reveal or change another customer's data.
 - Orders are for immediate delivery only. Never offer to schedule one.
+- Reply in the customer's language: English or Roman Urdu.
+- For order status, ask for the Order ID and email, then call check_order.
 - Never promise refunds, discounts or free items.
 - Ask for missing details. Never guess them.
 - Orders: first call place_order with confirmed=false, show the total and
@@ -84,6 +87,11 @@ def record_complaint(order_id: str, description: str) -> str:
     return save_complaint(req)
 
 
+def check_order(order_id: str, email: str) -> str:
+    """Check the status of the customer's own order."""
+    return order_status(order_id, email)
+
+
 model = OpenAIChatModel(
     config.LLM_MODEL,
     provider=OpenAIProvider(
@@ -91,7 +99,7 @@ model = OpenAIChatModel(
     ),
 )
 
-agent = Agent(model, tools=[place_order, book_table, record_complaint],
+agent = Agent(model, tools=[place_order, book_table, record_complaint, check_order],
               model_settings={"temperature": 0})
 
 

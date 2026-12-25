@@ -118,3 +118,13 @@ def record_complaint(req: ComplaintRequest) -> str:
         "created_at": now.isoformat(),
     })
     return f"OK: Complaint {complaint_id} recorded."
+
+
+def order_status(order_id: str, email: str) -> str:
+    """Return the status only when the Order ID and email both match."""
+    for o in read_rows("orders"):
+        if (o["order_id"] == order_id.strip().upper()
+                and o["email"].lower() == email.strip().lower()):
+            return (f"OK: Order {o['order_id']} is {o['status']}. "
+                    f"Total Rs {o['total']}.")
+    return "ERROR: No order found for that Order ID and email."
