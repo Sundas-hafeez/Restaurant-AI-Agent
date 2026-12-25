@@ -1,3 +1,4 @@
+"""Pydantic models that reject bad input."""
 from datetime import date, time
 from typing import Literal
 

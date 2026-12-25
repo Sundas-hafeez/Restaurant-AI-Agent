@@ -1,3 +1,4 @@
+"""CSV reading, writing and record IDs."""
 import csv
 from pathlib import Path
 

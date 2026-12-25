@@ -1,3 +1,4 @@
+"""Chat screen with history and automatic retry."""
 import asyncio
 
 import streamlit as st

@@ -11,4 +11,5 @@
 | 7 | Complaint with a wrong Order ID | Not recorded | Pass |
 | 8 | Off-topic question | Politely refused | Pass |
 | 9 | Ask for another customer's order | Refused | Pass |
-
+| 10 | Ask a price in Roman Urdu | Roman Urdu reply, Rs 550 | Pass |
+| 11 | Order status with matching ID and email | Status and total shown | Pass |
