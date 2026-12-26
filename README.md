@@ -6,6 +6,8 @@ A chat agent for a restaurant. It answers from a knowledge base, takes food orde
 
 **[▶ Watch the demo video](demo.mp4)**
 
+🚀 [Try the Live App – Saffron Courtyard](https://restaurant-ai-agent-xm3rgjxefeknww5mtybofp.streamlit.app)
+
 ![Order with confirmation](screenshots/order.png)
 
 ## Features
